@@ -301,6 +301,9 @@ public final class GeneratedMods {
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, "w").write(src)
     print("[gen] %d mods, %d entrypoints (%d client-only)" % (len(mods), len(lines) + len(client_lines), len(client_lines)))
+    for key, entries in [("common", lines), ("client", client_lines)]:
+        for entry in entries:
+            print("[gen] %s" % entry.strip())
     for w in warnings: print("[gen] warning: " + w)
 
 if __name__ == "__main__":
